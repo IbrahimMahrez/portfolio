@@ -168,6 +168,32 @@
   .project-info{ display:flex; align-items:center; justify-content:space-between; padding:16px 18px;}
   .project-info h4{ font-size:14.5px; font-weight:600;}
   .project-info span{ font-size:12px; color:var(--muted);}
+  .project-summary{ padding:0 18px 18px; color:var(--muted); font-size:12.5px; line-height:1.65; }
+  .project-tags{ display:flex; flex-wrap:wrap; gap:7px; padding:0 18px 18px; }
+  .project-tags span{ border:1px solid #ffffff16; border-radius:999px; color:#c9cbed; background:#ffffff08; font-size:10.5px; padding:4px 8px; }
+  .project-link{ display:block; }
+  .project-link:hover .arrow-btn{ background:var(--grad); border-color:transparent; color:#fff; }
+  .chatterly-thumb{ direction:rtl; background:linear-gradient(135deg,#211431,#100f20); color:#f4efff; padding:14px; }
+  .chatterly-thumb::before{ background:linear-gradient(135deg,#211431,#100f20); }
+  .chatterly-ui{ position:relative; z-index:1; width:100%; border:1px solid #a678ff35; border-radius:10px; background:#111526; padding:9px; text-align:right; }
+  .chatterly-logo{ color:#a56bff; font-family:'Caveat', cursive; font-size:23px; line-height:1; text-align:center; margin-bottom:8px; }
+  .chatterly-nav{ display:flex; justify-content:space-between; align-items:center; background:#7b4cf2; border-radius:7px; padding:6px 8px; font-size:8px; font-weight:700; }
+  .chatterly-post{ margin-top:8px; border:1px solid #ffffff12; border-radius:8px; padding:8px; background:#0c1120; }
+  .chatterly-post strong{ display:block; font-size:8px; }
+  .chatterly-post p{ color:#ddd4f8; font-size:7px; line-height:1.5; margin-top:5px; }
+  .chatterly-actions{ display:flex; gap:10px; color:#b792ff; margin-top:6px; font-size:7px; }
+  .sim-thumb{ padding:12px; background:#090b0d; color:#f5f5f5; }
+  .sim-thumb::before{ background:linear-gradient(135deg,#080a0d,#11160e); }
+  .sim-store-ui{ position:relative; z-index:1; width:100%; height:100%; overflow:hidden; border:1px solid #c4ff3833; border-radius:10px; background:#080a0d; }
+  .sim-store-nav{ display:flex; align-items:center; justify-content:space-between; padding:8px 10px; color:#c5ff39; font-size:7px; font-weight:700; border-bottom:1px solid #ffffff12; }
+  .sim-store-links{ display:flex; gap:8px; color:#e7e7e7; font-size:6px; }
+  .sim-store-links span:first-child{ color:#c5ff39; border-bottom:1px solid #c5ff39; padding-bottom:3px; }
+  .sim-store-hero{ height:calc(100% - 31px); display:flex; align-items:center; padding:13px; background:radial-gradient(circle at 72% 48%,#a6ff2027,transparent 22%), linear-gradient(115deg,#03080c,#0d1712 55%,#060608); }
+  .sim-store-copy{ max-width:68%; }
+  .sim-store-copy h5{ font-size:14px; line-height:1.05; letter-spacing:-.4px; }
+  .sim-store-copy h5 span{ color:#c5ff39; }
+  .sim-store-copy p{ color:#ccd0d1; font-size:6px; line-height:1.45; margin:6px 0 9px; }
+  .sim-store-copy b{ display:inline-block; border-radius:999px; background:#c5ff39; color:#0b0d0c; padding:5px 8px; font-size:6px; }
   .arrow-btn{ width:30px; height:30px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--accent1); flex-shrink:0;}
   .arrow-btn .icon{ width:14px; height:14px;}
 
@@ -223,6 +249,7 @@
     <symbol id="ic-link" viewBox="0 0 24 24"><path d="M9 15l6-6"/><path d="M13 4.5l1-1a4 4 0 1 1 5.5 5.5l-2 2"/><path d="M11 19.5l-1 1a4 4 0 1 1-5.5-5.5l2-2"/></symbol>
     <symbol id="ic-github" viewBox="0 0 24 24" stroke-width="1.5"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
     <symbol id="ic-linkedin" viewBox="0 0 24 24" stroke="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="7.5" y1="10" x2="7.5" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="7.5" cy="6.7" r="1.1" fill="currentColor"/><path d="M11.5 17v-4.2c0-1.5 1-2.6 2.4-2.6s2.1 1 2.1 2.6V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="11.5" y1="10" x2="11.5" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="ic-facebook" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 8.5h-1.7c-.8 0-1 .4-1 1v1.8h2.7l-.4 2.6h-2.3V20"/></symbol>
     <symbol id="ic-twitter" viewBox="0 0 24 24"><path d="M4 4l7.5 9.5L4.3 20H6l6.4-5.9L17.5 20H20l-8-9.9L19 4h-1.7l-5.7 5.3L7 4H4z"/></symbol>
     <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
     <symbol id="ic-paperplane" viewBox="0 0 24 24"><path d="M22 2L2 10l7 3 2 7 3-4 4 4 4-18z"/><path d="M9 13l9-9"/></symbol>
@@ -260,7 +287,7 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="https://linkatik.bio/ibrahimmohamed7" class="talk-btn">Let's Talk</a>
+    <a href="https://linkatik.bio/ibrahimmohamed77" class="talk-btn" target="_blank" rel="noopener noreferrer">Let's Talk</a>
   </nav>
   <div class="mobile-topbar">
     <div class="icon-box"><svg class="icon" style="width:18px;height:18px"><use href="#ic-menu"/></svg></div>
@@ -425,6 +452,39 @@
   </div>
   <div class="projects-grid">
     <div class="project-card p1">
+      <a class="project-link" href="https://chatterly.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Chatterly project">
+      <div class="project-thumb chatterly-thumb">
+        <div class="chatterly-ui">
+          <div class="chatterly-logo">Chatterly</div>
+          <div class="chatterly-nav"><span>الرئيسية</span><span>⌂</span></div>
+          <div class="chatterly-post"><strong>ibrahimmahrez</strong><p>منصة اجتماعية تجمع المحادثات والمجتمعات والأهداف اليومية.</p><div class="chatterly-actions"><span>♥ 5</span><span>💬 تعليقات</span></div></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div><h4>Chatterly</h4><span>Real-time Social Platform</span></div>
+        <span class="arrow-btn"><svg class="icon"><use href="#ic-external"/></svg></span>
+      </div>
+      <p class="project-summary">A responsive Arabic-friendly social platform combining posts, live communication, personal productivity, and focused communities.</p>
+      <div class="project-tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Socket.IO</span></div>
+      </a>
+    </div>
+    <div class="project-card">
+      <a class="project-link" href="https://github.com/IbrahimMahrez/SIM-E-Commerce" target="_blank" rel="noopener noreferrer" aria-label="Open SIM E-Commerce project on GitHub">
+        <div class="project-thumb sim-thumb">
+          <div class="sim-store-ui">
+            <div class="sim-store-nav"><span>SIM STORE</span><div class="sim-store-links"><span>Home</span><span>Iphone</span><span>Ipad</span><span>Watch</span></div></div>
+            <div class="sim-store-hero"><div class="sim-store-copy"><h5>Explore <span>Apple</span><br>Products</h5><p>Premium design, smart innovation, and seamless shopping.</p><b>Shop Now</b></div></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div><h4>SIM E-Commerce</h4><span>Full-Stack E-Commerce Platform</span></div>
+          <span class="arrow-btn"><svg class="icon"><use href="#ic-external"/></svg></span>
+        </div>
+        <p class="project-summary">A full-featured store with product browsing, cart and checkout flows, plus an admin dashboard for products, categories, and users.</p>
+        <div class="project-tags"><span>MongoDB</span><span>Express.js</span><span>React</span><span>Node.js</span></div>
+      </a>
+    </div>
+    <div class="project-card p1">
       <div class="project-thumb">
         <div class="mockup">
           <div class="dots"><span></span><span></span><span></span></div>
@@ -487,7 +547,7 @@
     <div>
       <h2>Let's Work Together</h2>
       <p>Have a project in mind? Let's build something great!</p>
-      <a href="#" class="btn-primary" style="margin-top:20px">Let's Talk</a>
+      <a href="https://linkatik.bio/ibrahimmohamed77" class="btn-primary" style="margin-top:20px" target="_blank" rel="noopener noreferrer">Let's Talk</a>
     </div>
     <div class="paper-plane"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><use href="#ic-paperplane"/></svg></div>
   </div>
@@ -497,14 +557,43 @@
   <div class="footer-inner">
     <div class="brand">Ibrahim<span> Mohamed</span></div>
     <div class="footer-socials">
-      <a href="#" title="GitHub"><svg class="icon"><use href="#ic-github"/></svg></a>
-      <a href="#" title="LinkedIn"><svg class="icon"><use href="#ic-linkedin"/></svg></a>
-      <a href="#" title="Twitter"><svg class="icon"><use href="#ic-twitter"/></svg></a>
-      <a href="https://linkatik.bio/ibrahimmohamed7" title="Email"><svg class="icon"><use href="#ic-mail"/></svg></a>
+      <a href="https://github.com/IbrahimMahrez" title="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#ic-github"/></svg></a>
+      <a href="https://www.linkedin.com/in/ibrahim-mohamed-haraz-95114a2ab/" title="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#ic-linkedin"/></svg></a>
+      <a href="https://www.facebook.com/2ibrahimmohamed" title="Facebook" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#ic-facebook"/></svg></a>
+      <a href="mailto:ibrahimmahrez726@gmail.com" title="Email" aria-label="Email Ibrahim Mohamed"><svg class="icon"><use href="#ic-mail"/></svg></a>
     </div>
   </div>
   <div class="copyright">© 2026 Ibrahim Haraz. All rights reserved.</div>
 </footer>
+
+<script>
+  // Keep the navigation state in sync with the section currently in view.
+  const navLinks = [...document.querySelectorAll('.nav-links a')];
+  const sections = navLinks
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  const setActiveLink = id => {
+    navLinks.forEach(link => {
+      const isActive = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  const sectionObserver = new IntersectionObserver(entries => {
+    const visibleSection = entries
+      .filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (visibleSection) setActiveLink(visibleSection.target.id);
+  }, { rootMargin: '-30% 0px -55% 0px', threshold: [0.05, 0.25, 0.5] });
+
+  sections.forEach(section => sectionObserver.observe(section));
+  navLinks.forEach(link => link.addEventListener('click', () =>
+    setActiveLink(link.getAttribute('href').slice(1))
+  ));
+</script>
 
 </body>
 </html>
