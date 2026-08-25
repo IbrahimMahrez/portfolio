@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibrahim Haraz — MERN Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a18;
+    --card-solid:#12132a;
+    --border:#252748;
+    --text:#f2f3fc;
+    --muted:#9295b5;
+    --accent1:#8257fb;
+    --accent2:#4d7cff;
+    --grad: linear-gradient(135deg,#8257fb,#4d7cff);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Poppins', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{ font-family:'Space Grotesk', sans-serif; }
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  svg{ display:block; }
+  .icon{ width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  .glow{ position:fixed; border-radius:50%; filter:blur(130px); z-index:0; pointer-events:none;}
+  .glow.one{ width:520px; height:520px; background:#5b3aff2e; top:-120px; right:-160px;}
+  .glow.two{ width:420px; height:420px; background:#4d7cff22; bottom:8%; left:-160px;}
+
+  /* NAV */
+  header{ position:sticky; top:0; z-index:50; background:rgba(10,11,20,0.75); backdrop-filter: blur(14px); border-bottom:1px solid var(--border);}
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:20px 32px; max-width:1180px; margin:0 auto;}
+  .brand{ font-weight:700; font-size:20px;}
+  .brand span{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .nav-links{ display:flex; gap:34px; font-size:14.5px; color:var(--muted);}
+  .nav-links a{ position:relative; transition:.25s;}
+  .nav-links a.active, .nav-links a:hover{ color:var(--text);}
+  .nav-links a.active::after{ content:""; position:absolute; left:0; right:0; bottom:-8px; height:2px; background:var(--grad); border-radius:2px;}
+  .talk-btn{ background:var(--grad); color:#fff; padding:10px 24px; border-radius:30px; font-size:14px; font-weight:600; box-shadow:0 8px 24px -8px #6b52ff88; transition:.25s;}
+  .talk-btn:hover{ transform:translateY(-2px); box-shadow:0 12px 28px -8px #6b52ffaa;}
+
+  .mobile-topbar{ display:none; align-items:center; justify-content:space-between; padding:18px 22px;}
+  .mobile-topbar .icon-box{ width:38px; height:38px; border-radius:10px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text);}
+
+  /* HERO */
+  .hero{ position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; padding:80px 32px 60px; max-width:1180px; margin:0 auto;}
+  .eyebrow{ color:var(--muted); font-size:19px; margin-bottom:6px;}
+  .hero h1{ font-size:46px; line-height:1.15; font-weight:800; }
+  .hero h1 .name{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; display:block;}
+  .hero h1 .role{ color:var(--text); display:block; font-size:32px; font-weight:600; margin-top:4px;}
+  .hero p.desc{ color:var(--muted); margin-top:20px; max-width:440px; line-height:1.7; font-size:15px;}
+  .hero-cta{ display:flex; align-items:center; gap:18px; margin-top:30px; flex-wrap:wrap;}
+  .btn-primary{ display:inline-flex; align-items:center; gap:8px; background:var(--grad); color:#fff; padding:13px 26px; border-radius:12px; font-weight:600; font-size:14.5px; box-shadow:0 10px 26px -10px #6b52ff99; transition:.25s;}
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{ display:flex; align-items:center; gap:9px; color:var(--text); font-size:14.5px; font-weight:500; border:1px solid var(--border); padding:12px 20px; border-radius:12px; transition:.25s;}
+  .btn-ghost:hover{ border-color:var(--accent1); color:var(--accent1); }
+  .showreel{ display:flex; align-items:center; gap:12px; margin-top:26px; font-size:14px; font-weight:500; color:var(--text);}
+  .showreel .play-circle{ width:34px; height:34px; border-radius:50%; background:var(--grad); display:flex; align-items:center; justify-content:center;}
+  .showreel .play-circle svg{ width:12px; height:12px; fill:#fff; stroke:none; margin-left:2px;}
+  .socials{ display:flex; gap:16px; margin-top:32px;}
+  .socials a{ width:38px; height:38px; border:1px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--muted); transition:.25s;}
+  .socials a:hover{ color:#fff; border-color:var(--accent1); background:#7c5cff22;}
+  .socials .icon{ width:16px; height:16px;}
+
+  .hero-visual{ position:relative; display:flex; justify-content:center; align-items:center; min-height:420px;}
+  .blob{ position:absolute; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle at 30% 30%, #6b52ff55, transparent 70%), radial-gradient(circle at 70% 70%, #4d7cff44, transparent 70%); filter:blur(4px);}
+  .photo-frame{ position:relative; width:320px; height:380px; border-radius:24px; overflow:hidden; border:1px solid var(--border); box-shadow:0 30px 60px -20px #00000090, 0 0 0 1px #ffffff08 inset;}
+  .photo-frame img{ width:100%; height:100%; object-fit:cover; object-position:center 20%;}
+  .photo-frame::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 60%, #0a0b14cc 100%);}
+  .shape{ position:absolute; border-radius:10px;}
+  .shape.cube1{ width:44px; height:44px; background:linear-gradient(135deg,#a78bfa,#4d7cff); top:6%; right:2%; transform:rotate(20deg); box-shadow:0 12px 24px -6px #6b52ff77;}
+  .shape.cube2{ width:34px; height:34px; background:linear-gradient(135deg,#4d7cff,#8b5cf6); bottom:14%; left:0%; transform:rotate(-15deg); box-shadow:0 12px 24px -6px #4d7cff66;}
+  .shape.hex{ width:50px; height:44px; top:14%; left:-4%; background:linear-gradient(135deg,#8b5cf6,#4d7cff); clip-path:polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); box-shadow:0 12px 24px -6px #6b52ff77;}
+  .shape.sphere1{ width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 30% 30%, #9a8bff, #4d3aff); top:2%; left:22%; box-shadow:0 8px 18px -4px #4d3affaa;}
+  .shape.sphere2{ width:16px; height:16px; border-radius:50%; background:radial-gradient(circle at 30% 30%, #9a8bff, #4d3aff); bottom:40%; right:-3%; box-shadow:0 8px 18px -4px #4d3affaa;}
+
+  .badge-card{ position:absolute; bottom:0; right:-10px; background:var(--card-solid); border:1px solid var(--border); border-radius:16px; padding:18px 22px; box-shadow:0 20px 40px -16px #000000aa;}
+  .badge-card .num{ font-size:26px; font-weight:800; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .badge-card .lbl{ font-size:13px; color:var(--muted); margin-top:2px;}
+
+  section{ position:relative; z-index:1; padding:70px 32px; max-width:1180px; margin:0 auto;}
+  .sec-head{ margin-bottom:36px; display:flex; align-items:center; justify-content:space-between;}
+  .sec-head h2{ font-size:28px; font-weight:700; position:relative; display:inline-block; padding-bottom:12px;}
+  .sec-head h2::after{ content:""; position:absolute; left:0; bottom:0; width:46px; height:3px; background:var(--grad); border-radius:3px;}
+  .pill-btn{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text); border:1px solid var(--border); padding:9px 18px; border-radius:30px; white-space:nowrap;}
+  .pill-btn .icon{ width:14px; height:14px;}
+
+  /* ABOUT */
+  .about-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:start;}
+  .about-grid p{ color:var(--muted); line-height:1.85; font-size:14.8px; margin-bottom:16px;}
+  .signature{ font-family:'Caveat', cursive; font-size:34px; color:var(--accent1); margin-top:6px;}
+  .stat-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .stat{ background:var(--card-solid); border:1px solid var(--border); border-radius:16px; padding:22px 16px; text-align:left; transition:.25s;}
+  .stat:hover{ border-color:var(--accent1); transform:translateY(-4px);}
+  .stat .num{ font-size:26px; font-weight:800;}
+  .stat .lbl{ font-size:12.5px; color:var(--muted); margin-top:4px;}
+  .stat-icon{ width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,#8b5cf633,#4d7cff33); display:flex; align-items:center; justify-content:center; margin-bottom:14px; color:var(--accent1);}
+  .stat-icon .icon{ width:18px; height:18px;}
+
+  /* TECHNOLOGIES */
+  .tech-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:18px;}
+  .tech-card{
+    position:relative; background:var(--card-solid); border:1px solid var(--border); border-radius:18px;
+    padding:26px 16px 22px; text-align:center; transition:.3s; overflow:hidden;
+  }
+  .tech-card::before{
+    content:""; position:absolute; inset:0; opacity:0; transition:.3s;
+    background:radial-gradient(120px 80px at 50% 0%, var(--tglow, #8257fb33), transparent 70%);
+  }
+  .tech-card:hover{ border-color:var(--tcolor, var(--accent1)); transform:translateY(-6px); box-shadow:0 20px 40px -22px var(--tglow, #6b52ff77);}
+  .tech-card:hover::before{ opacity:1;}
+  .tech-badge{
+    position:relative; width:54px; height:54px; border-radius:16px; margin:0 auto 14px;
+    display:flex; align-items:center; justify-content:center; color:#fff;
+    box-shadow:0 10px 24px -8px var(--tglow, #6b52ff77), inset 0 1px 0 #ffffff22;
+  }
+  .tech-badge svg{ width:28px; height:28px; fill:currentColor; stroke:none; position:relative; z-index:1;}
+  .tech-card .tname{ font-size:13.5px; font-weight:600; color:var(--text); position:relative;}
+  .tech-card .tlevel{ font-size:11px; color:var(--muted); margin-top:3px; position:relative;}
+
+  /* SERVICES */
+  .services-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .service{ background:var(--card-solid); border:1px solid var(--border); border-radius:18px; padding:26px 20px; transition:.25s;}
+  .service:hover{ border-color:var(--accent1); transform:translateY(-6px); box-shadow:0 20px 40px -20px #6b52ff55;}
+  .service .icon-box{ width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;}
+  .service .icon-box .icon{ width:21px; height:21px; color:#fff; stroke-width:1.7;}
+  .service h3{ font-size:15.5px; font-weight:600; margin-bottom:6px;}
+  .service p{ font-size:12.5px; color:var(--muted); line-height:1.5;}
+  .ib1{ background:linear-gradient(135deg,#8b5cf6,#6d3ff0);}
+  .ib2{ background:linear-gradient(135deg,#4d7cff,#3a5fd9);}
+  .ib3{ background:linear-gradient(135deg,#4d7cff,#8b5cf6);}
+  .ib4{ background:linear-gradient(135deg,#c084fc,#8b5cf6);}
+
+  /* PROJECTS */
+  .projects-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .project-card{ border-radius:18px; overflow:hidden; border:1px solid var(--border); background:var(--card-solid); transition:.3s;}
+  .project-card:hover{ transform:translateY(-6px); border-color:var(--accent1);}
+  .project-thumb{ height:170px; position:relative; display:flex; align-items:flex-start; justify-content:center; overflow:hidden; padding:16px;}
+  .project-thumb::before{ content:""; position:absolute; inset:0; opacity:.95;}
+  .project-thumb::after{ content:""; position:absolute; inset:0; background-image:radial-gradient(#ffffff14 1px, transparent 1px); background-size:16px 16px; opacity:.6;}
+  .mockup{ position:relative; z-index:1; width:100%; height:100%; background:#ffffff0d; border:1px solid #ffffff1c; border-radius:10px; padding:10px; backdrop-filter:blur(2px);}
+  .mockup .dots{ display:flex; gap:5px; margin-bottom:9px;}
+  .mockup .dots span{ width:6px; height:6px; border-radius:50%; background:#ffffff33;}
+  .mockup .row{ display:flex; gap:8px; margin-bottom:8px;}
+  .mockup .block{ background:#ffffff26; border-radius:5px;}
+  .mockup .avatar{ width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#ffffff55,#ffffff22); flex-shrink:0;}
+  .mockup .lines{ flex:1; display:flex; flex-direction:column; gap:5px; justify-content:center;}
+  .mockup .lines span{ display:block; height:5px; border-radius:3px; background:#ffffff30;}
+  .mockup .lines span:last-child{ width:60%; background:#ffffff20;}
+  .mockup .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px;}
+  .mockup .grid3 .block{ height:26px;}
+  .mockup .bars{ display:flex; align-items:flex-end; gap:6px; height:44px;}
+  .mockup .bars .bar{ flex:1; border-radius:4px 4px 0 0; background:linear-gradient(180deg,#ffffff55,#ffffff18);}
+  .p1 .project-thumb::before{ background:linear-gradient(135deg,#3a2f7a,#221a4a);}
+  .p2 .project-thumb::before{ background:linear-gradient(135deg,#2c2560,#4d2e7a);}
+  .p3 .project-thumb::before{ background:linear-gradient(135deg,#1f4d4a,#245a3f);}
+  .project-info{ display:flex; align-items:center; justify-content:space-between; padding:16px 18px;}
+  .project-info h4{ font-size:14.5px; font-weight:600;}
+  .project-info span{ font-size:12px; color:var(--muted);}
+  .arrow-btn{ width:30px; height:30px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--accent1); flex-shrink:0;}
+  .arrow-btn .icon{ width:14px; height:14px;}
+
+  /* CONTACT / FOOTER */
+  .contact-cta{ display:flex; align-items:center; justify-content:space-between; background:var(--card-solid); border:1px solid var(--border); border-radius:24px; padding:40px 44px; gap:20px;}
+  .contact-cta h2{ font-size:26px; font-weight:700; margin-bottom:8px;}
+  .contact-cta p{ color:var(--muted); font-size:14px;}
+  .contact-cta .paper-plane{ color:var(--accent1); opacity:.85;}
+  .contact-cta .paper-plane svg{ width:70px; height:70px;}
+  footer{ border-top:1px solid var(--border); padding:34px 32px; margin-top:20px;}
+  .footer-inner{ max-width:1180px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;}
+  .footer-socials{ display:flex; gap:14px;}
+  .footer-socials a{ width:36px; height:36px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--muted); transition:.25s;}
+  .footer-socials a:hover{ color:#fff; border-color:var(--accent1);}
+  .footer-socials .icon{ width:15px; height:15px;}
+  .copyright{ width:100%; text-align:center; margin-top:20px; font-size:12.5px; color:#5c5e78;}
+
+  @media(max-width:900px){
+    .hero{ grid-template-columns:1fr; padding-top:20px; text-align:left;}
+    .hero-visual{ order:-1; margin-bottom:20px;}
+    .about-grid{ grid-template-columns:1fr;}
+    .tech-grid{ grid-template-columns:repeat(3,1fr);}
+    .services-grid{ grid-template-columns:repeat(2,1fr);}
+    .projects-grid{ grid-template-columns:1fr;}
+    nav{ display:none;}
+    .mobile-topbar{ display:flex;}
+    .contact-cta{ flex-direction:column; align-items:flex-start; gap:20px;}
+    .contact-cta .paper-plane{ align-self:flex-end;}
+    .hero h1{ font-size:36px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<!-- ICON DEFS (inline, no external deps) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ic-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8V4z"/></symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12"/><path d="M14 6l6 6-6 6"/></symbol>
+    <symbol id="ic-external" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9L12 2.5z"/></symbol>
+    <symbol id="ic-project" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></symbol>
+    <symbol id="ic-code" viewBox="0 0 24 24"><path d="M9 6L3 12l6 6"/><path d="M15 6l6 6-6 6"/></symbol>
+    <symbol id="ic-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><circle cx="7" cy="7.5" r="1"/><circle cx="7" cy="16.5" r="1"/></symbol>
+    <symbol id="ic-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="ic-link" viewBox="0 0 24 24"><path d="M9 15l6-6"/><path d="M13 4.5l1-1a4 4 0 1 1 5.5 5.5l-2 2"/><path d="M11 19.5l-1 1a4 4 0 1 1-5.5-5.5l2-2"/></symbol>
+    <symbol id="ic-github" viewBox="0 0 24 24" stroke-width="1.5"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="ic-linkedin" viewBox="0 0 24 24" stroke="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="7.5" y1="10" x2="7.5" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="7.5" cy="6.7" r="1.1" fill="currentColor"/><path d="M11.5 17v-4.2c0-1.5 1-2.6 2.4-2.6s2.1 1 2.1 2.6V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="11.5" y1="10" x2="11.5" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="ic-twitter" viewBox="0 0 24 24"><path d="M4 4l7.5 9.5L4.3 20H6l6.4-5.9L17.5 20H20l-8-9.9L19 4h-1.7l-5.7 5.3L7 4H4z"/></symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="ic-paperplane" viewBox="0 0 24 24"><path d="M22 2L2 10l7 3 2 7 3-4 4 4 4-18z"/><path d="M9 13l9-9"/></symbol>
+    <symbol id="ic-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.5-8.6C.8 8 2 4.5 5.4 3.6 7.7 3 10 4 12 6.5 14 4 16.3 3 18.6 3.6 22 4.5 23.2 8 21.5 11.4 19 15.6 12 20 12 20z"/></symbol>
+    <symbol id="ic-api" viewBox="0 0 24 24">
+      <rect x="1.5" y="7" width="6.5" height="10" rx="1.8"/>
+      <rect x="16" y="7" width="6.5" height="10" rx="1.8"/>
+      <circle cx="4.75" cy="10.2" r=".6" fill="currentColor" stroke="none"/>
+      <circle cx="19.25" cy="10.2" r=".6" fill="currentColor" stroke="none"/>
+      <path d="M9.3 9.8h5.6"/>
+      <path d="M12.6 7.9l2.3 1.9-2.3 1.9"/>
+      <path d="M14.7 14.2H9.1"/>
+      <path d="M11.4 16.1L9.1 14.2l2.3-1.9"/>
+    </symbol>
+    <symbol id="ic-html5" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></symbol>
+<symbol id="ic-css3" viewBox="0 0 24 24"><path d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"/></symbol>
+<symbol id="ic-js" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></symbol>
+<symbol id="ic-typescript" viewBox="0 0 24 24"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></symbol>
+<symbol id="ic-react" viewBox="0 0 24 24"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></symbol>
+<symbol id="ic-node" viewBox="0 0 24 24"><path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/></symbol>
+<symbol id="ic-express" viewBox="0 0 24 24"><path d="M12.262 16.666h1.146l6.975-9.325H19.22zm9.778 1.441v.004l-4.334-5.706-.557.74 4.873 6.682H.945V4.173h9.505l5.026 6.7.574-.772-4.374-5.928h.003l-.719-.945H0v17.544h24zM10.917 8.705a3.8 3.8 0 0 0-1.292-1.183q-.796-.45-1.916-.45c-.746 0-1.37.14-1.906.424a3.76 3.76 0 0 0-1.31 1.12 4.9 4.9 0 0 0-.75 1.581 7.17 7.17 0 0 0 0 3.696c.148.567.402 1.101.75 1.573a3.5 3.5 0 0 0 1.31 1.066q.803.39 1.906.389 1.77 0 2.739-.868.966-.867 1.328-2.457h-1.139q-.271 1.084-.977 1.734-.704.651-1.952.65-.812 0-1.392-.342a3.1 3.1 0 0 1-.957-.869 3.5 3.5 0 0 1-.551-1.182 5 5 0 0 1-.17-1.133 9 9 0 0 0-.015-.286 4.5 4.5 0 0 1 .015-.829c.047-.418.147-.83.296-1.223A3.7 3.7 0 0 1 5.54 9.05a2.9 2.9 0 0 1 .922-.742q.541-.28 1.246-.28c.47 0 .869.093 1.23.28q.541.281.922.742.379.461.587 1.057t.225 1.246H5.625l.004.957h6.182a7.3 7.3 0 0 0-.18-1.924 4.9 4.9 0 0 0-.715-1.68z"/></symbol>
+<symbol id="ic-mongodb" viewBox="0 0 24 24"><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/></symbol>
+<symbol id="ic-mysql" viewBox="0 0 24 24"><path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"/></symbol>
+  </svg>
+
+<header>
+  <nav>
+    <div class="brand">Ibrahim<span> Mohamed</span></div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#technologies">Technologies</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://linkatik.bio/ibrahimmohamed7" class="talk-btn">Let's Talk</a>
+  </nav>
+  <div class="mobile-topbar">
+    <div class="icon-box"><svg class="icon" style="width:18px;height:18px"><use href="#ic-menu"/></svg></div>
+    <div class="brand" style="font-size:16px">Ibrahim<span> Mohamed</span></div>
+    <div class="icon-box"><svg class="icon" style="width:18px;height:18px"><use href="#ic-grid"/></svg></div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">Hi, I'm</div>
+    <h1>
+      <span class="name">Ibrahim Haraz</span>
+      <span class="role">MERN Stack Developer</span>
+    </h1>
+    <p class="desc">Computer Science student passionate about building modern, scalable, and user-friendly web applications — from frontend interfaces to backend systems, APIs, and databases.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#" class="btn-ghost"><svg class="icon"><use href="#ic-download"/></svg> Download CV</a>
+    </div>
+   
+    <div class="socials">
+      <a href="#" title="GitHub"><svg class="icon"><use href="#ic-github"/></svg></a>
+      <a href="#" title="LinkedIn"><svg class="icon"><use href="#ic-linkedin"/></svg></a>
+      <a href="#" title="Twitter"><svg class="icon"><use href="#ic-twitter"/></svg></a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="blob"></div>
+    <div class="shape cube1"></div>
+    <div class="shape cube2"></div>
+    <div class="shape hex"></div>
+    <div class="shape sphere1"></div>
+    <div class="shape sphere2"></div>
+    <div class="photo-frame">
+      <img src="photo_2026-08-14_17-38-13.jpg" alt="Ibrahim Mohamed Haraz">
+    </div>
+    <div class="badge-card">
+      <div class="num">2+</div>
+      <div class="lbl">Years of Experience</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-head"><h2>About Me</h2></div>
+  <div class="about-grid">
+    <div>
+      <p>I'm Ibrahim Mohamed Haraz, a Computer Science student and MERN Stack Developer passionate about building modern, scalable, and user-friendly web applications.</p>
+      <p>I have experience working with HTML, CSS, JavaScript, React, Node.js, Express.js, MongoDB, MySQL, and REST APIs. I enjoy building complete applications — from frontend interfaces to backend systems, authentication, databases, APIs, and real-time features.</p>
+      <p>I've worked on several projects including e-commerce platforms, management systems, social applications, and SaaS ideas. I'm currently sharpening my skills in React, Node.js, TypeScript, databases, and software architecture — while continuously learning new technologies.</p>
+      <p>My goal is to become a strong Full-Stack (MERN) Developer capable of building real-world products and solving complex problems through clean, efficient, and scalable code.</p>
+      <div class="signature">Ibrahim Haraz</div>
+    </div>
+    <div class="stat-cards">
+      <div class="stat">
+        <div class="stat-icon"><svg class="icon"><use href="#ic-project"/></svg></div>
+        <div class="num">10+</div><div class="lbl">Projects Built</div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon"><svg class="icon"><use href="#ic-layers"/></svg></div>
+        <div class="num">8+</div><div class="lbl">Technologies</div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon"><svg class="icon"><use href="#ic-star"/></svg></div>
+        <div class="num">100%</div><div class="lbl">Dedication</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="technologies">
+  <div class="sec-head"><h2>Technologies I Use</h2></div>
+  <div class="tech-grid">
+    <div class="tech-card" style="--tcolor:#e34f26; --tglow:#e34f2655;">
+      <div class="tech-badge" style="background:linear-gradient(135deg,#f16529,#e34f26);"><svg><use href="#ic-html5"/></svg></div>
+      <div class="tname">HTML5</div>
+      <div class="tlevel">Markup</div>
+    </div>
+    <div class="tech-card" style="--tcolor:#2965f1; --tglow:#2965f155;">
+      <div class="tech-badge" style="background:linear-gradient(135deg,#2965f1,#1e4fd0);"><svg><use href="#ic-css3"/></svg></div>
+      <div class="tname">CSS3</div>
+      <div class="tlevel">Styling</div>
+    </div>
+    <div class="tech-card" style="--tcolor:#f7df1e; --tglow:#f7df1e44;">
+      <div class="tech-badge" style="background:linear-gradient(135deg,#f7df1e,#e0c200); color:#1a1a1a;"><svg><use href="#ic-js"/></svg></div>
+      <div class="tname">JavaScript</div>
+      <div class="tlevel">Language</div>
+    </div>
+    <div class="tech-card" style="--tcolor:#61dafb; --tglow:#61dafb55;">
+      <div class="tech-badge" style="background:linear-gradient(135deg,#61dafb,#2fb8e6); color:#0a1a2a;"><svg><use href="#ic-react"/></svg></div>
+      <div class="tname">React</div>
+      <div class="tlevel">Frontend</div>
+    </div>
+    <div class="tech-card" style="--tcolor:#3178c6; --tglow:#3178c655;">
+      <div class="tech-badge" style="background:linear-gradient(135deg,#3178c6,#265a97);"><svg><use href="#ic-typescript"/></svg></div>
+      <div class="tname">TypeScript</div>
+      <div class="tlevel">Language</div>
+    </div>
+    <div class="tech-card" style="--tcolor:#5fa04e; --tglow:#5fa04e55;">
+      <div class="tech-badge" style="background:linear-gradient(135deg,#6cc24a,#3f8c33);"><svg><use href="#ic-node"/></svg></div>
+      <div class="tname">Node.js</div>
+      <div class="tlevel">Backend</div>
+    </div>
+    <div class="tech-card" style="--tcolor:#9a9a9a; --tglow:#9a9a9a44;">
+      <div class="tech-badge" style="background:linear-gradient(135deg,#5c5c5c,#2e2e2e);"><svg><use href="#ic-express"/></svg></div>
+      <div class="tname">Express.js</div>
+      <div class="tlevel">Backend</div>
+    </div>
+    <div class="tech-card" style="--tcolor:#47a248; --tglow:#47a24855;">
+      <div class="tech-badge" style="background:linear-gradient(135deg,#4faf4c,#2f7a35);"><svg><use href="#ic-mongodb"/></svg></div>
+      <div class="tname">MongoDB</div>
+      <div class="tlevel">Database</div>
+    </div>
+    <div class="tech-card" style="--tcolor:#00758f; --tglow:#00758f55;">
+      <div class="tech-badge" style="background:linear-gradient(135deg,#00a2c7,#005c73);"><svg><use href="#ic-mysql"/></svg></div>
+      <div class="tname">MySQL</div>
+      <div class="tlevel">Database</div>
+    </div>
+    <div class="tech-card" style="--tcolor:#8257fb; --tglow:#8257fb55;">
+      <div class="tech-badge" style="background:var(--grad);"><svg style="fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;"><use href="#ic-api"/></svg></div>
+      <div class="tname">REST APIs</div>
+      <div class="tlevel">Integration</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="sec-head">
+    <h2>Services I Provide</h2>
+    <a href="#" class="pill-btn"><svg class="icon"><use href="#ic-layers"/></svg> All <svg class="icon"><use href="#ic-arrow-right"/></svg></a>
+  </div>
+  <div class="services-grid">
+    <div class="service">
+      <div class="icon-box ib1"><svg class="icon"><use href="#ic-code"/></svg></div>
+      <h3>Frontend Development</h3>
+      <p>Modern, responsive interfaces with React.</p>
+    </div>
+    <div class="service">
+      <div class="icon-box ib2"><svg class="icon"><use href="#ic-server"/></svg></div>
+      <h3>Backend Development</h3>
+      <p>Robust APIs with Node.js & Express.js.</p>
+    </div>
+    <div class="service">
+      <div class="icon-box ib3"><svg class="icon"><use href="#ic-database"/></svg></div>
+      <h3>Database Design</h3>
+      <p>MongoDB & MySQL schema architecture.</p>
+    </div>
+    <div class="service">
+      <div class="icon-box ib4"><svg class="icon"><use href="#ic-link"/></svg></div>
+      <h3>REST API Integration</h3>
+      <p>Secure, scalable API development.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-head">
+    <h2>Featured Projects</h2>
+    <a href="#" class="pill-btn">View All <svg class="icon"><use href="#ic-arrow-right"/></svg></a>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card p1">
+      <div class="project-thumb">
+        <div class="mockup">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="row"><div class="block" style="width:60%;height:8px;"></div></div>
+          <div class="grid3">
+            <div class="block"></div><div class="block"></div><div class="block"></div>
+          </div>
+          <div class="row" style="margin-top:8px;">
+            <div class="avatar"></div>
+            <div class="lines"><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div><h4>ShopEase</h4><span>E-Commerce Platform</span></div>
+        <span class="arrow-btn"><svg class="icon"><use href="#ic-external"/></svg></span>
+      </div>
+    </div>
+    <div class="project-card p2">
+      <div class="project-thumb">
+        <div class="mockup">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="row" style="margin-bottom:10px;">
+            <div class="avatar"></div>
+            <div class="lines"><span></span><span></span></div>
+          </div>
+          <div class="row"><div class="block" style="width:100%;height:14px;"></div></div>
+          <div class="row" style="margin-top:8px;"><div class="block" style="width:100%;height:14px;"></div></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div><h4>TaskFlow</h4><span>Management System</span></div>
+        <span class="arrow-btn"><svg class="icon"><use href="#ic-external"/></svg></span>
+      </div>
+    </div>
+    <div class="project-card p3">
+      <div class="project-thumb">
+        <div class="mockup">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="row" style="margin-bottom:10px;"><div class="block" style="width:50%;height:8px;"></div></div>
+          <div class="bars">
+            <div class="bar" style="height:60%"></div>
+            <div class="bar" style="height:90%"></div>
+            <div class="bar" style="height:40%"></div>
+            <div class="bar" style="height:75%"></div>
+            <div class="bar" style="height:55%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div><h4>ConnectHub</h4><span>Social Application</span></div>
+        <span class="arrow-btn"><svg class="icon"><use href="#ic-external"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-cta">
+    <div>
+      <h2>Let's Work Together</h2>
+      <p>Have a project in mind? Let's build something great!</p>
+      <a href="#" class="btn-primary" style="margin-top:20px">Let's Talk</a>
+    </div>
+    <div class="paper-plane"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><use href="#ic-paperplane"/></svg></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="brand">Ibrahim<span> Mohamed</span></div>
+    <div class="footer-socials">
+      <a href="#" title="GitHub"><svg class="icon"><use href="#ic-github"/></svg></a>
+      <a href="#" title="LinkedIn"><svg class="icon"><use href="#ic-linkedin"/></svg></a>
+      <a href="#" title="Twitter"><svg class="icon"><use href="#ic-twitter"/></svg></a>
+      <a href="https://linkatik.bio/ibrahimmohamed7" title="Email"><svg class="icon"><use href="#ic-mail"/></svg></a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Ibrahim Haraz. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
