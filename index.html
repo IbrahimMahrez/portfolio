@@ -197,6 +197,59 @@
   .arrow-btn{ width:30px; height:30px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--accent1); flex-shrink:0;}
   .arrow-btn .icon{ width:14px; height:14px;}
 
+  /* PRODUCT PROJECT THUMBS (Dokkani / Velora / Wellpoint / MIRVU) */
+  .dokkani-thumb{ direction:rtl; padding:10px; background:linear-gradient(135deg,#1b0f36,#2b1157); color:#f7f2ff; }
+  .projects-grid .dokkani-thumb::before{ background:linear-gradient(135deg,#1b0f36,#2b1157); }
+  .dok-ui{ position:relative; z-index:1; width:100%; border:1px solid #7c1ff055; border-radius:10px; background:#120a24; padding:7px; text-align:right; }
+  .dok-top{ display:flex; align-items:center; justify-content:space-between; }
+  .dok-logo{ font-size:11px; font-weight:800; color:#c79bff; letter-spacing:.3px; }
+  .dok-link{ font-size:6px; color:#9d8cc4; direction:ltr; }
+  .dok-hero{ margin-top:5px; border-radius:7px; padding:5px 7px; background:linear-gradient(115deg,#7c1ff0,#b06bff); }
+  .dok-hero strong{ display:block; font-size:8.5px; }
+  .dok-hero span{ font-size:6px; color:#f0e4ff; }
+  .dok-items{ display:flex; gap:5px; margin-top:5px; }
+  .dok-item{ flex:1; border:1px solid #ffffff14; border-radius:6px; padding:5px 4px; background:#0c0718; }
+  .dok-item i{ display:block; height:9px; border-radius:4px; background:linear-gradient(135deg,#4a2a86,#7c1ff0); margin-bottom:4px; }
+  .dok-item b{ display:block; font-size:6px; font-weight:600; }
+  .dok-item em{ display:block; font-size:6px; color:#c79bff; font-style:normal; }
+  .dok-order{ margin-top:5px; display:flex; align-items:center; justify-content:space-between; font-size:6px; color:#25d366; border:1px solid #25d36644; border-radius:999px; padding:3px 7px; }
+  .velora-thumb{ padding:12px; background:#050505; color:#f3f4f6; }
+  .projects-grid .velora-thumb::before{ background:linear-gradient(135deg,#050505,#111318); }
+  .vel-ui{ position:relative; z-index:1; width:100%; border:1px solid #ffffff1a; border-radius:10px; background:#0b0c0f; padding:8px; }
+  .vel-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+  .vel-logo{ font-size:10px; font-weight:700; letter-spacing:.6px; color:#e9e6ff; }
+  .vel-pill{ font-size:6px; border:1px solid #7ee2b844; color:#7ee2b8; border-radius:999px; padding:2px 6px; }
+  .vel-stats{ display:flex; gap:5px; }
+  .vel-stats div{ flex:1; border:1px solid #ffffff12; border-radius:6px; padding:5px; background:#111318; }
+  .vel-stats em{ display:block; font-size:5.5px; color:#8b8f9a; font-style:normal; text-transform:uppercase; letter-spacing:.4px; }
+  .vel-stats b{ display:block; font-size:9px; color:#fff; }
+  .vel-chart{ display:flex; align-items:flex-end; gap:4px; height:34px; margin-top:7px; padding:0 2px; }
+  .vel-chart span{ flex:1; border-radius:3px 3px 0 0; background:linear-gradient(180deg,#7ee2b8,#2f6f57); opacity:.9; }
+  .wp-thumb{ padding:12px; background:linear-gradient(135deg,#062b3a,#0a3f52); color:#eafaff; }
+  .projects-grid .wp-thumb::before{ background:linear-gradient(135deg,#062b3a,#0a3f52); }
+  .wp-ui{ position:relative; z-index:1; width:100%; border:1px solid #38bdf833; border-radius:10px; background:#04202c; padding:8px; }
+  .wp-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+  .wp-top span:first-child{ font-size:10px; font-weight:700; color:#7dd3fc; }
+  .wp-tag{ font-size:5.5px; border:1px solid #38bdf855; color:#7dd3fc; border-radius:999px; padding:2px 6px; }
+  .wp-search{ border:1px solid #ffffff14; border-radius:6px; padding:4px 6px; font-size:6px; color:#8fb6c4; margin-bottom:6px; }
+  .wp-doc{ display:flex; align-items:center; gap:6px; border:1px solid #ffffff12; border-radius:6px; padding:5px 6px; margin-bottom:5px; background:#05293a; }
+  .wp-doc i{ width:14px; height:14px; border-radius:50%; background:linear-gradient(135deg,#38bdf8,#0ea5e9); flex-shrink:0; }
+  .wp-doc div{ flex:1; }
+  .wp-doc b{ display:block; font-size:6.5px; font-weight:600; }
+  .wp-doc em{ display:block; font-size:5.5px; color:#8fb6c4; font-style:normal; }
+  .wp-doc span{ font-size:5.5px; border-radius:999px; background:#38bdf8; color:#04202c; padding:2px 6px; font-weight:700; }
+  .mirvu-thumb{ padding:12px; background:linear-gradient(135deg,#1a1030,#0f0a20); color:#f4f0ff; }
+  .projects-grid .mirvu-thumb::before{ background:linear-gradient(135deg,#1a1030,#0f0a20); }
+  .mv-ui{ position:relative; z-index:1; width:100%; border:1px solid #a855f744; border-radius:10px; background:#120c22; padding:8px; }
+  .mv-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+  .mv-top span:first-child{ font-size:10px; font-weight:800; letter-spacing:1.4px; color:#d8b4fe; }
+  .mv-tag{ font-size:5.5px; border:1px solid #a855f755; color:#d8b4fe; border-radius:999px; padding:2px 6px; }
+  .mv-q{ border:1px solid #ffffff14; border-left:2px solid #a855f7; border-radius:6px; padding:5px 6px; font-size:6px; line-height:1.5; color:#e9e0ff; }
+  .mv-a{ margin-top:5px; border:1px solid #ffffff10; border-left:2px solid #22d3ee; border-radius:6px; padding:5px 6px; font-size:6px; line-height:1.5; color:#b9c7e6; }
+  .mv-score{ margin-top:6px; display:flex; align-items:center; justify-content:space-between; border-radius:7px; padding:5px 7px; background:linear-gradient(115deg,#5b21b6,#7c3aed); }
+  .mv-score b{ font-size:11px; }
+  .mv-score em{ font-size:5.5px; font-style:normal; color:#e9d5ff; }
+
   /* CONTACT / FOOTER */
   .contact-cta{ display:flex; align-items:center; justify-content:space-between; background:var(--card-solid); border:1px solid var(--border); border-radius:24px; padding:40px 44px; gap:20px;}
   .contact-cta h2{ font-size:26px; font-weight:700; margin-bottom:8px;}
@@ -451,6 +504,88 @@
     <a href="#" class="pill-btn">View All <svg class="icon"><use href="#ic-arrow-right"/></svg></a>
   </div>
   <div class="projects-grid">
+    <div class="project-card p1">
+      <a class="project-link" href="https://dokkani-ebg5.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Dokkani project">
+        <div class="project-thumb dokkani-thumb">
+          <div class="dok-ui">
+            <div class="dok-top"><span class="dok-logo">دكاني</span><span class="dok-link">dokkani</span></div>
+            <div class="dok-hero"><strong>متجرك في لينك واحد</strong><span>منتجات • أوردرات • واتساب</span></div>
+            <div class="dok-items">
+              <div class="dok-item"><i></i><b>عباية كتان</b><em>450 ج</em></div>
+              <div class="dok-item"><i></i><b>سكارف حرير</b><em>180 ج</em></div>
+              <div class="dok-item"><i></i><b>شنطة هاند ميد</b><em>320 ج</em></div>
+            </div>
+            <div class="dok-order"><span>أوردر جديد</span><span>واتساب ✓</span></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div><h4>Dokkani</h4><span>Arabic Storefront Platform</span></div>
+          <span class="arrow-btn"><svg class="icon"><use href="#ic-external"/></svg></span>
+        </div>
+        <p class="project-summary">An Arabic-first online store for Instagram and Facebook sellers in Egypt: one product link, order tracking, WhatsApp order notifications, and an AI assistant that writes product and ad copy.</p>
+        <div class="project-tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Gemini AI</span></div>
+      </a>
+    </div>
+    <div class="project-card p1">
+      <a class="project-link" href="https://velora-24z.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Velora project">
+        <div class="project-thumb velora-thumb">
+          <div class="vel-ui">
+            <div class="vel-top"><span class="vel-logo">Velora</span><span class="vel-pill">PWA + APK</span></div>
+            <div class="vel-stats">
+              <div><em>Expenses</em><b>$1,240</b></div>
+              <div><em>Bills</em><b>3 due</b></div>
+              <div><em>Goals</em><b>68%</b></div>
+            </div>
+            <div class="vel-chart">
+              <span style="height:38%"></span><span style="height:62%"></span><span style="height:48%"></span>
+              <span style="height:80%"></span><span style="height:56%"></span><span style="height:94%"></span>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div><h4>Velora</h4><span>Personal Finance SaaS</span></div>
+          <span class="arrow-btn"><svg class="icon"><use href="#ic-external"/></svg></span>
+        </div>
+        <p class="project-summary">A bilingual Arabic/English finance workspace: expenses, bills, subscriptions, installments, savings goals, and budgets, with AI insights and receipt scanning. Works offline as a PWA and installs as an Android app.</p>
+        <div class="project-tags"><span>React</span><span>Node.js</span><span>MongoDB</span><span>PWA</span><span>AI</span></div>
+      </a>
+    </div>
+    <div class="project-card p2">
+      <a class="project-link" href="https://healthcare-wellpoint.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Wellpoint demo project">
+        <div class="project-thumb wp-thumb">
+          <div class="wp-ui">
+            <div class="wp-top"><span>Wellpoint</span><span class="wp-tag">MERN MVP</span></div>
+            <div class="wp-search">Search doctors · specialty · city · fee</div>
+            <div class="wp-doc"><i></i><div><b>Cardiology</b><em>Next slot 6:30 PM</em></div><span>Book</span></div>
+            <div class="wp-doc"><i></i><div><b>Dermatology</b><em>Next slot 7:00 PM</em></div><span>Book</span></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div><h4>Wellpoint</h4><span>Healthcare MVP (demo)</span></div>
+          <span class="arrow-btn"><svg class="icon"><use href="#ic-external"/></svg></span>
+        </div>
+        <p class="project-summary">A healthcare MVP connecting patients, doctors, labs, and pharmacies: doctor search, appointment booking, medical records, and an AI health assistant. Built and shared as a working demo, not a live clinic service.</p>
+        <div class="project-tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Gemini AI</span></div>
+      </a>
+    </div>
+    <div class="project-card p3">
+      <a class="project-link" href="https://github.com/IbrahimMahrez/MIRVU" target="_blank" rel="noopener noreferrer" aria-label="Open MIRVU project on GitHub">
+        <div class="project-thumb mirvu-thumb">
+          <div class="mv-ui">
+            <div class="mv-top"><span>MIRVU</span><span class="mv-tag">AI interview</span></div>
+            <div class="mv-q">Q: How does JWT auth work in Express?</div>
+            <div class="mv-a">A: The server signs a token on login, the client sends it…</div>
+            <div class="mv-score"><b>8.4</b><em>Technical 8 · Clarity 9 · Complete 8</em></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div><h4>MIRVU</h4><span>AI Interview Simulator</span></div>
+          <span class="arrow-btn"><svg class="icon"><use href="#ic-external"/></svg></span>
+        </div>
+        <p class="project-summary">An AI interview simulator: pick a target role, level, and language, answer technical questions, get scored feedback on accuracy and clarity, then review a full report. Supports Arabic and four other languages.</p>
+        <div class="project-tags"><span>React</span><span>Node.js</span><span>Express</span><span>AI</span><span>Python</span></div>
+      </a>
+    </div>
     <div class="project-card p1">
       <a class="project-link" href="https://chatterly.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Chatterly project">
       <div class="project-thumb chatterly-thumb">
