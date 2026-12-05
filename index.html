@@ -197,6 +197,10 @@
   .arrow-btn{ width:30px; height:30px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--accent1); flex-shrink:0;}
   .arrow-btn .icon{ width:14px; height:14px;}
 
+  /* REAL APP SCREENSHOTS IN PROJECT THUMBS */
+  .project-thumb.has-shot{ padding:0; }
+  .project-thumb.has-shot::after{ display:none; }
+  .project-shot{ position:relative; z-index:1; display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
   /* PRODUCT PROJECT THUMBS (Dokkani / Velora / Wellpoint / MIRVU) */
   .dokkani-thumb{ direction:rtl; padding:8px; background:linear-gradient(135deg,#1b0f36,#2b1157); color:#f7f2ff; }
   .projects-grid .dokkani-thumb::before{ background:linear-gradient(135deg,#1b0f36,#2b1157); }
@@ -506,17 +510,8 @@
   <div class="projects-grid">
     <div class="project-card p1">
       <a class="project-link" href="https://dokkani-ebg5.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Dokkani project">
-        <div class="project-thumb dokkani-thumb">
-          <div class="dok-ui">
-            <div class="dok-top"><span class="dok-logo">دكاني</span><span class="dok-link">dokkani</span></div>
-            <div class="dok-hero"><strong>متجرك في لينك واحد</strong><span>منتجات • أوردرات • واتساب</span></div>
-            <div class="dok-items">
-              <div class="dok-item"><i></i><b>عباية كتان</b><em>450 ج</em></div>
-              <div class="dok-item"><i></i><b>سكارف حرير</b><em>180 ج</em></div>
-              <div class="dok-item"><i></i><b>شنطة هاند ميد</b><em>320 ج</em></div>
-            </div>
-            <div class="dok-order"><span>أوردر جديد</span><span>واتساب ✓</span></div>
-          </div>
+        <div class="project-thumb has-shot">
+          <img class="project-shot" src="shots/dokkani.jpg" alt="Dokkani demo storefront with products and cash-on-delivery prices" loading="lazy">
         </div>
         <div class="project-info">
           <div><h4>Dokkani</h4><span>Arabic Storefront Platform</span></div>
@@ -528,19 +523,8 @@
     </div>
     <div class="project-card p1">
       <a class="project-link" href="https://velora-24z.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Velora project">
-        <div class="project-thumb velora-thumb">
-          <div class="vel-ui">
-            <div class="vel-top"><span class="vel-logo">Velora</span><span class="vel-pill">PWA + APK</span></div>
-            <div class="vel-stats">
-              <div><em>Expenses</em><b>$1,240</b></div>
-              <div><em>Bills</em><b>3 due</b></div>
-              <div><em>Goals</em><b>68%</b></div>
-            </div>
-            <div class="vel-chart">
-              <span style="height:38%"></span><span style="height:62%"></span><span style="height:48%"></span>
-              <span style="height:80%"></span><span style="height:56%"></span><span style="height:94%"></span>
-            </div>
-          </div>
+        <div class="project-thumb has-shot">
+          <img class="project-shot" src="shots/velora.jpg" alt="Velora landing page for the personal finance workspace" loading="lazy">
         </div>
         <div class="project-info">
           <div><h4>Velora</h4><span>Personal Finance SaaS</span></div>
@@ -552,13 +536,8 @@
     </div>
     <div class="project-card p2">
       <a class="project-link" href="https://healthcare-wellpoint.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Wellpoint demo project">
-        <div class="project-thumb wp-thumb">
-          <div class="wp-ui">
-            <div class="wp-top"><span>Wellpoint</span><span class="wp-tag">MERN MVP</span></div>
-            <div class="wp-search">Search doctors · specialty · city · fee</div>
-            <div class="wp-doc"><i></i><div><b>Cardiology</b><em>Next slot 6:30 PM</em></div><span>Book</span></div>
-            <div class="wp-doc"><i></i><div><b>Dermatology</b><em>Next slot 7:00 PM</em></div><span>Book</span></div>
-          </div>
+        <div class="project-thumb has-shot">
+          <img class="project-shot" src="shots/wellpoint.jpg" alt="Wellpoint doctor search screen with specialty filters and a bookable doctor" loading="lazy">
         </div>
         <div class="project-info">
           <div><h4>Wellpoint</h4><span>Healthcare MVP (demo)</span></div>
